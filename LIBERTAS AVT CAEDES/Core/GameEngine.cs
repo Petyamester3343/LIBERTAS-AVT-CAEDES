@@ -182,7 +182,7 @@ namespace LIBERTAS_AVT_CAEDES.Core
 
             foreach (Hostage h in _level.Hostages.Where(h => !h.Saved && !h.Dead))
             {
-                h.Update(dt, _player.Position);
+                h.Update(dt, _player.Position, _level);
                 if (Vector3.Distance(h.Position, _level.BrightHypercubeArtifactPos) < 2.2f)
                 {
                     h.Saved = true;
@@ -356,9 +356,9 @@ namespace LIBERTAS_AVT_CAEDES.Core
                 if (!_level.CollidesWithWorld(tryZ))
                     _player.Position.Z = tryZ.Z;
 
-                float limit = (_level.CurrentHalfExtent - .85f) * LabyrinthLevel.CellSize;
-                _player.Position.X = Math.Clamp(_player.Position.X, -limit, limit);
-                _player.Position.Z = Math.Clamp(_player.Position.Z, -limit, limit);
+                float innerWallFace = (_level.CurrentHalfExtent - .5f) * LabyrinthLevel.CellSize - .35f;
+                _player.Position.X = Math.Clamp(_player.Position.X, -innerWallFace, innerWallFace);
+                _player.Position.Z = Math.Clamp(_player.Position.Z, -innerWallFace, innerWallFace);
 
                 if (moveInput.LengthSquared() > 0 && !isCrouching && !_player.HasSilentBoots)
                     AlertAcolytesBySound(_player.Position, isSprinting ? 14f : 8f);
@@ -552,6 +552,20 @@ namespace LIBERTAS_AVT_CAEDES.Core
             if (!_level.CollidesWithWorld(tryZ, ignoreCovers, entityHalfSize)) entityPos.Z = tryZ.Z;
         }
 
+        private bool IsPlayerProtectedByCover(Vector3 acolytePos)
+        {
+            if (_player.CoverState is not CoverMode.InCover) return false;
+
+            Vector3 coverCenter = (_player.ActiveCoverBox.Min + _player.ActiveCoverBox.Max) * .5f;
+            Vector3 toAcolyte = new(acolytePos.X - coverCenter.X, 0, acolytePos.Z - coverCenter.Z);
+
+            if (toAcolyte.LengthSquared() < 1e-2f) return false;
+
+            toAcolyte = Vector3.Normalize(toAcolyte);
+
+            return Vector3.Dot(toAcolyte, _coverNormal) < -.2f;
+        }
+
         private void UpdateHostilesAndRituals(float dt)
         {
             float sightRange = (13f + (_player.FlashlightOn ? 9f : 0)) * _adaptivePerceptionMult;
@@ -568,8 +582,7 @@ namespace LIBERTAS_AVT_CAEDES.Core
                 }
 
                 float distToPlayer = Vector3.Distance(a.Position, _player.Position);
-                bool playerHiddenInCover = _player.CoverState is CoverMode.InCover;
-                bool canSeePlayer = distToPlayer < sightRange && !playerHiddenInCover && HasLineOfSight(a.Position, _player.Position);
+                bool canSeePlayer = distToPlayer < sightRange && !IsPlayerProtectedByCover(a.Position) && HasLineOfSight(a.Position, _player.Position);
 
                 if (a.State is AcolyteState.Idle or AcolyteState.Suspicious)
                 {
@@ -593,16 +606,22 @@ namespace LIBERTAS_AVT_CAEDES.Core
 
                     // Facing cone multiplier: 1.0x in front, 0.35x behind
                     float coneMult = facingDot > 0.2f ? 1.0f : 0.35f;
-                    // Distance multiplier: fills much faster at close range
-                    float distFactor = Math.Clamp(1.35f - (distToPlayer / sightRange), 0.35f, 1.5f);
+
+                    // Distance curve: fills much faster at close range
+                    float distNorm = 1f - Math.Clamp(distToPlayer / sightRange, 0f, 1f);
+                    float distFactor = .45f + (MathF.Pow(distNorm, 2) * 1.45f);
+
                     // Stance & Flashlight modifiers
                     float stealthMult = 1.0f;
-                    if (_player.CoverState is CoverMode.Peeking) stealthMult *= 0.55f;
-                    if (isCrouching) stealthMult *= 0.65f;
-                    if (_player.FlashlightOn) stealthMult *= 1.85f;
+                    if (_player.CoverState is CoverMode.Peeking) stealthMult *= .6f;
+                    if (isCrouching) stealthMult *= .65f;
+                    if (_player.FlashlightOn) stealthMult *= 1.75f;
 
-                    float fillRate = 0.85f * _adaptivePerceptionMult * coneMult * distFactor * stealthMult;
+                    float escalationBoost = .7f + (a.Awareness * .85f);
+                    float fillRate = .9f * _adaptivePerceptionMult * coneMult * distFactor * stealthMult * escalationBoost;
+                    
                     a.Awareness = MathF.Min(1.0f, a.Awareness + fillRate * dt);
+                    a.AlertHoldTimer = 2.2f;
                     a.LastKnownPlayerPosition = _player.Position;
 
                     // Smoothly turn toward the player as suspicion rises
@@ -610,25 +629,32 @@ namespace LIBERTAS_AVT_CAEDES.Core
                     a.RotationY = targetAngle;
 
                     // Threshold 1: Suspicious (0.20 -> 0.49)
-                    if (a.Awareness >= 0.20f && a.Awareness < 0.50f && a.State is AcolyteState.Idle)
+                    if (a.Awareness >= .2f && a.Awareness < .5f && a.State is AcolyteState.Idle)
                         a.State = AcolyteState.Suspicious;
 
                     // Threshold 2: High Alert / Investigating Last Known Position (0.50 -> 0.99)
-                    else if (a.Awareness >= 0.50f && a.Awareness < 1.0f && a.State is not AcolyteState.Combat and not AcolyteState.Conjuring)
+                    else if (a.Awareness >= .5f && a.Awareness < 1f && a.State is not AcolyteState.Combat and not AcolyteState.Conjuring)
                         a.State = AcolyteState.Chasing;
 
                     // Threshold 3: Fully Busted (1.00 -> Combat!)
-                    else if (a.Awareness >= 1.0f && a.State is not AcolyteState.Combat and not AcolyteState.Conjuring)
+                    else if (a.Awareness >= 1f && a.State is not AcolyteState.Combat and not AcolyteState.Conjuring)
                         TriggerAcolyteCombat(a);
 
                 }
                 else
                 {
-                    float drainRate = a.State is AcolyteState.Combat ? .08f : .22f;
-                    a.Awareness = MathF.Max(0f, a.Awareness - drainRate * dt);
+                    if (a.AlertHoldTimer > 0f)
+                        a.AlertHoldTimer -= dt;
+                    else
+                    {
+                        float
+                            drainRate = a.State is AcolyteState.Combat ? .06f : .16f,
+                            minFloor = (a.State is AcolyteState.Chasing or AcolyteState.Investigating) ? .35f : 0; 
+                        a.Awareness = MathF.Max(minFloor, a.Awareness - drainRate * dt);
 
-                    if (a.Awareness <= .05f && a.State is not AcolyteState.Conjuring)
-                        a.State = AcolyteState.Idle;
+                        if (a.Awareness <= .02f && a.State is not AcolyteState.Conjuring)
+                            a.State = AcolyteState.Idle;
+                    }
                 }
 
                 switch (a.State)
@@ -915,7 +941,7 @@ namespace LIBERTAS_AVT_CAEDES.Core
                         foreach (GoreTriangle g in _level.Gore) g.Draw();
                         foreach (PickupItem p in _level.Pickups) p.Draw(t);
                         foreach (Hostage h in _level.Hostages) h.Draw();
-                        foreach (Acolyte a in _level.Acolytes) a.Draw(_cam, t);
+                        foreach (Acolyte a in _level.Acolytes) a.DrawBody(_cam, t);
                         foreach (Chimera c in _level.Chimeras) c.Draw(t);
                         _player.Draw();
 
@@ -967,14 +993,14 @@ namespace LIBERTAS_AVT_CAEDES.Core
                 Raylib.DrawText($"Session GUID: {PlayerTelemetry.SessionGuid}", 180, 225, 18, Color.Gold);
                 Raylib.DrawText($"Self-Reported Ratings -> Aggression: {PlayerTelemetry.SelfSurveyAggro}/5 | Stealth: {PlayerTelemetry.SelfSurveyStealth}/5 | Exploration: {PlayerTelemetry.SelfSurveyDiscovery}/5", 180, 265, 18, Color.RayWhite);
                 Raylib.DrawText($"Telemetry CSV successfully written to: telemetry_{PlayerTelemetry.SessionGuid}.csv", 180, 330, 18, Color.LightGray);
-                Raylib.DrawText("Thank you for playing!", 180, 420, 28, Color.Green);
-                Raylib.DrawText("Press ESC to exit testing suite.", 180, 480, 20, Color.Yellow);
+                Raylib.DrawText("MISSION COMPLETE! THANK YOU FOR PLAYING!", 180, 420, 28, Color.Green);
+                Raylib.DrawText("Press [ESC] or [ENTER] to go back to the Main Menu.", 180, 480, 20, Color.Yellow);
             }
             else
             {
                 Raylib.DrawRectangle(220, 220, 840, 260, new Color(14, 12, 22, 245));
                 Raylib.DrawRectangleLinesEx(new Rectangle(220, 220, 840, 260), 3f, Color.Green);
-                Raylib.DrawText("MISSION COMPLETE — THANKS FOR PLAYING!", 270, 280, 30, Color.Green);
+                Raylib.DrawText("MISSION COMPLETE! THANK YOU FOR PLAYING!", 270, 280, 30, Color.Green);
                 Raylib.DrawText("Press [ESC] or [ENTER] to go back to the Main Menu.", 270, 355, 22, Color.RayWhite);
             }
         }

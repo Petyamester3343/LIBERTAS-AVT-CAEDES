@@ -26,11 +26,12 @@ namespace LIBERTAS_AVT_CAEDES.Entities
             StrafeTimer = 0f,
             StrafeDirection = 1f,
             FireCooldown = 1f,
-            BurnDuration = 0f;
+            BurnDuration = 0f,
+            AlertHoldTimer = 0f;
         public AcolyteState State = AcolyteState.Idle;
         public bool Dead;
 
-        public void Draw(Camera3D cam, float t)
+        public void DrawBody(Camera3D cam, float t)
         {
             if (Dead) return;
 
@@ -46,7 +47,7 @@ namespace LIBERTAS_AVT_CAEDES.Entities
                 _ => new(200, 20, 35, 255)
             };
 
-            Raylib.DrawCubeV(Vector3.Zero, size, acolyteBodyColor);
+            Raylib.DrawCubeV(center, size, acolyteBodyColor);
             EldritchGeometryDrawer.DrawThickWireBox(center, size, .045f, Color.Black);
 
             Matrix4x4 rot = Matrix4x4.CreateRotationY(RotationY);

@@ -86,10 +86,23 @@ namespace LIBERTAS_AVT_CAEDES.World
                     }
 
                     if ((Math.Abs(gx) + Math.Abs(gz)) % 2 is 0)
-                        TriangularLights.Add(cellCenter + new Vector3(0, .02f, 0));
+                        TriangularLights.Add(cellCenter + new Vector3(0, .005f, 0));
 
-                    if ((gx is not 0 || gz is not 0) && rng.NextDouble() < .24)
-                        Covers.Add(MakeBox(cellCenter + new Vector3(0, .6f, 0), new(2.6f, 1.2f, .85f)));
+                    if ((gx is not 0 || gz is not 0) && rng.NextDouble() < .25)
+                    {
+                        bool
+                            openNorth = WalkableCells.Contains((gx, gz - 1)),
+                            openSouth = WalkableCells.Contains((gx, gz + 1)),
+                            openWest = WalkableCells.Contains((gx - 1, gz)),
+                            openEast = WalkableCells.Contains((gx + 1, gz));
+
+                        bool
+                            isHorCorridor = openWest && openEast && !openNorth && !openSouth,
+                            isVertCorridor = openNorth && openSouth && !openWest && !openEast;
+
+                        Covers.Add(MakeBox(cellCenter + new Vector3(0, 0.6f, 0),
+                            (isHorCorridor && !isVertCorridor) ? new(0.9f, 1.2f, 2.8f) : new(2.8f, 1.2f, 0.9f)));
+                    }
                 }
 
             (int, int) furthestCell = WalkableCells.OrderByDescending(c => Math.Abs(c.Item1) + Math.Abs(c.Item2)).First();
@@ -150,7 +163,7 @@ namespace LIBERTAS_AVT_CAEDES.World
 
         private Vector3 RandomFloorPos(Random rng)
         {
-            List<(int, int)> list = [.. WalkableCells.Where(c => Math.Abs(c.Item1) + Math.Abs(c.Item2) > 2)];
+            List<(int, int)> list = [.. WalkableCells.Where(c => Math.Abs(c.Item1) + Math.Abs(c.Item2) >= 3)];
             List<(int, int)> safeList = [.. list.Where(c =>
             {
                 Vector3 pos = new(c.Item1 * CellSize, 0f, c.Item2 * CellSize);

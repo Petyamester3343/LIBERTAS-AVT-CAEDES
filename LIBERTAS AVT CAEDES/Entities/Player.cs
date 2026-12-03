@@ -232,7 +232,28 @@ namespace LIBERTAS_AVT_CAEDES.Entities
 
             // HEX MESH SHIELD
             if (ShieldHP > 0)
-                Raylib.DrawCylinderWiresEx(Position, Position + new Vector3(0, 1.3f, 0), .95f, .95f, 6, Color.SkyBlue);
+            {
+                float
+                    shieldBotY = basePos.Y + .14f,
+                    shieldTopY = basePos.Y + 1.55f,
+                    hexRad = .85f;
+
+                for (int i=0; i < 6; i++)
+                {
+                    float
+                        a1 = i * MathF.Tau / 6f,
+                        a2 = (i + 1) * MathF.Tau / 6f;
+                    Vector3
+                        b1 = new(basePos.X + MathF.Cos(a1) * hexRad, shieldBotY, basePos.Z + MathF.Sin(a1) * hexRad),
+                        b2 = new(basePos.X + MathF.Cos(a2) * hexRad, shieldBotY, basePos.Z + MathF.Sin(a2) * hexRad),
+                        t1 = new(b1.X, shieldTopY, b1.Z),
+                        t2 = new(b2.X, shieldTopY, b2.Z);
+
+                    EldritchGeometryDrawer.DrawThickLine3D(b1, b2, .025f, Color.SkyBlue);
+                    EldritchGeometryDrawer.DrawThickLine3D(t1, t2, .025f, Color.SkyBlue);
+                    EldritchGeometryDrawer.DrawThickLine3D(b1, t1, .025f, Color.SkyBlue);
+                }
+            }
 
             // FLASHLIGHT
             if (FlashlightOn)
