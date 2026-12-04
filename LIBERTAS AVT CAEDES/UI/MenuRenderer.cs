@@ -30,7 +30,7 @@ namespace LIBERTAS_AVT_CAEDES.UI
             Raylib.DrawRectangleLinesEx(new Rectangle(24, 24, screenW - 48, screenH - 48), 2f, new Color(110, 20, 35, 255));
 
             // Title & Subtitle
-            Raylib.DrawText("LIBERTAS AUT CAEDES", 120, 110, 56, new Color(220, 25, 45, 255));
+            Raylib.DrawText("LIBERTAS AVT CAEDES", 120, 110, 56, new Color(220, 25, 45, 255));
             Raylib.DrawText("LIBERATE OR SLAUGHTER // TACTICAL ELDRITCH GEOMETRIC SHOOTER", 122, 176, 18, Color.Gold);
             Raylib.DrawLine(120, 208, 860, 208, new Color(90, 40, 110, 255));
 

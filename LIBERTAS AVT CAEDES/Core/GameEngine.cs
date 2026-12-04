@@ -1011,7 +1011,7 @@ namespace LIBERTAS_AVT_CAEDES.Core
             Raylib.DrawRectangle(16, 16, 430, 145, new(14, 12, 22, 220));
             Raylib.DrawRectangleLinesEx(new(16, 16, 430, 145), 2f, new(190, 25, 45, 255));
 
-            Raylib.DrawText($"LIBERTAS AVT CAEDES || STAGE {_currentStage}/{TOTAL_STAGES}", 28, 24, 20, Color.Red);
+            Raylib.DrawText($"STAGE {_currentStage}/{TOTAL_STAGES}", 28, 24, 20, Color.Red);
 
             // HP Bar
             float hpPct = Math.Clamp(_player.HP / _player.MaxHP, 0f, 1f);
@@ -1037,7 +1037,7 @@ namespace LIBERTAS_AVT_CAEDES.Core
             MunitionType ammoType = Player.GetMunitionTypeForWeapon(_player.CurrentWeapon);
             Raylib.DrawText($"WPN: {_player.CurrentWeapon}\t|\t{ammoType}: {_player.GetCurrentAmmo()}", 28, 110, 17, Color.Gold);
             Color covCol = _player.CoverState is CoverMode.Free ? Color.Gray : Color.SkyBlue;
-            Raylib.DrawText($"STANCE: {_player.CoverState}\t(Q: Cover | Space+Dir: Vault)", 28, 134, 15, covCol);
+            Raylib.DrawText($"STC: {_player.CoverState}\t(Q: Cover | Space+Dir: Vault)", 28, 134, 15, covCol);
 
             // Top-Right Objectives &Telemetry Discovery Tracker
             MinimapRenderer.Draw(
@@ -1050,12 +1050,12 @@ namespace LIBERTAS_AVT_CAEDES.Core
             // Bottom-Left Attachment & Talisman Badge Rack
             Raylib.DrawRectangle(16, 655, 760, 48, new Color(14, 12, 22, 210));
             Raylib.DrawRectangleLinesEx(new Rectangle(16, 655, 760, 48), 2f, Color.DarkGray);
-            string mods = $"[F] Light:{(_player.FlashlightOn ? "ON" : "OFF")} | " +
-                          $"Supp:{(_player.HasSuppressor ? "YES" : "NO")} | " +
-                          $"Boots:{(_player.HasSilentBoots ? "YES" : "NO")} | " +
-                          $"Fire:{(_player.HasIncendiaryMod ? "YES" : "NO")} | " +
-                          $"Bless:{(_player.HasBlessedMod ? "YES" : "NO")} | " +
-                          $"Talismans(CRIT/HP/ST/ITG/SH): {_player.TalismanCrit}/{_player.TalismanHP}/{_player.TalismanStamina}/{_player.TalismanIntangible}/{_player.TalismanHexShield}"; // CRIT_DMG/HP/STAMINA/INTANGIBILITY/SHIELD
+            string mods = $"[F] LGT:{(_player.FlashlightOn ? "ON" : "OFF")} | " +
+                          $"SUPP:{(_player.HasSuppressor ? "YES" : "NO")} | " +
+                          $"BOOTS:{(_player.HasSilentBoots ? "YES" : "NO")} | " +
+                          $"FIRE:{(_player.HasIncendiaryMod ? "YES" : "NO")} | " +
+                          $"BLESS:{(_player.HasBlessedMod ? "YES" : "NO")} | " +
+                          $"TALISMANS(CRIT/HP/ST/ITG/SH): {_player.TalismanCrit}/{_player.TalismanHP}/{_player.TalismanStamina}/{_player.TalismanIntangible}/{_player.TalismanHexShield}"; // CRIT_DMG/HP/STAMINA/INTANGIBILITY/SHIELD
             Raylib.DrawText(mods, 28, 670, 15, Color.RayWhite);
 
             // Chimera Ritual Countdown Alert Banner
