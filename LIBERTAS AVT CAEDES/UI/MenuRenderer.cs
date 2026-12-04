@@ -51,7 +51,7 @@ namespace LIBERTAS_AVT_CAEDES.UI
             // Footer Tester Session Info
             string consentTag = PlayerTelemetry.ConsentGranted ? "ACTIVE (CSV ON)" : "DISABLED (OFFLINE)";
             Color consentCol = PlayerTelemetry.ConsentGranted ? Color.Lime : Color.Gray;
-            Raylib.DrawText($"TESTER GUID: {PlayerTelemetry.SessionGuid}", 120, screenH - 85, 16, Color.DarkGray);
+            if (PlayerTelemetry.ConsentGranted) Raylib.DrawText($"TESTER GUID: {PlayerTelemetry.SessionGuid}", 120, screenH - 85, 16, Color.DarkGray);
             Raylib.DrawText($"TELEMETRY STATUS: {consentTag}", 120, screenH - 62, 16, consentCol);
 
             return MenuAction.None;
@@ -77,32 +77,27 @@ namespace LIBERTAS_AVT_CAEDES.UI
 
             Rectangle aaBtn = new(120, 205, 680, 58);
             if (DrawToggleRow(aaBtn, "Anti-Aliasing (4x MSAA)", settings.AntiAliasingEnabled, mouse, clicked))
-            {
                 settings.ToggleAA();
-            }
+            
 
             Rectangle bloomBtn = new(120, 278, 680, 58);
             if (DrawToggleRow(bloomBtn, "Bloom (Eldritch Post-Processing Glow)", settings.BloomEnabled, mouse, clicked))
-            {
                 settings.ToggleBloom();
-            }
+            
 
             // --- CATEGORY 2: OTHER ---
             Raylib.DrawText("OTHER", 120, 368, 24, Color.Gold);
 
             Rectangle telemetryBtn = new(120, 408, 680, 58);
             if (DrawToggleRow(telemetryBtn, "Consent to Telemetry Gathering (Anonymous CSV)", settings.TelemetryConsent, mouse, clicked))
-            {
                 settings.ToggleTelemetryConsent();
-            }
+            
 
             // Back Button
             Rectangle backBtn = new(120, 520, 280, 56);
-            if (DrawMenuButton(backBtn, "< BACK TO MAIN MENU", Color.Yellow, mouse, clicked) ||
-                Raylib.IsKeyPressed(KeyboardKey.Escape))
-            {
+            if (DrawMenuButton(backBtn, "< BACK TO MAIN MENU", Color.Yellow, mouse, clicked) || Raylib.IsKeyPressed(KeyboardKey.Escape))
                 return MenuAction.BackToMain;
-            }
+            
 
             return MenuAction.None;
         }

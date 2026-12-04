@@ -2,7 +2,7 @@
 {
     public class PlayerTelemetry
     {
-        public static Guid SessionGuid { get; set; }
+        public static Guid SessionGuid { get; set; } = Guid.NewGuid();
         public static bool ConsentGranted { get; set; }
         public static uint HostagesTransported { get; set; }
         public static uint EnemiesKilled { get; set; }

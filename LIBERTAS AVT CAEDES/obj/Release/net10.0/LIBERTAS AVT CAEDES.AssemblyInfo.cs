@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LIBERTAS AVT CAEDES")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aba66f3441cde5d899c596c29ec0c4d618e1baa2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ade03c1c0fd00e1bd43cd18f024866fddc1acd1a")]
 [assembly: System.Reflection.AssemblyProductAttribute("LIBERTAS AVT CAEDES")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LIBERTAS AVT CAEDES")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -3,8 +3,20 @@
   "WorkspaceRootPath": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\telemetry\\playertelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\telemetry\\playertelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\core\\gameengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\core\\gameengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\ui\\menurenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\ui\\menurenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\entities\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -13,10 +25,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\items\\pickupitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\items\\pickupitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\telemetry\\playertelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\telemetry\\playertelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\entities\\acolyte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -35,16 +43,8 @@
       "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\ui\\minimaprenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\ui\\menurenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\ui\\menurenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\core\\gamesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\core\\gamesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|solutionrelative:libertas avt caedes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C6F8BCBC-D639-9300-C41E-CBEC5F452FFD}|LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES.csproj|x:\\uni\\j\u00E1szn\\libertas avt caedes\\libertas avt caedes\\world\\pathfinder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -74,17 +74,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "GameEngine.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Core\\GameEngine.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Core\\GameEngine.cs",
               "ToolTip": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Core\\GameEngine.cs",
               "RelativeToolTip": "LIBERTAS AVT CAEDES\\Core\\GameEngine.cs",
-              "ViewState": "AgIAAA0EAAAAAAAAAAAAACEEAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAAEgEAAAAAAAAAAAlwFwEAABBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-02T12:08:24.495Z",
               "IsPinned": true,
@@ -93,13 +93,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "PlayerTelemetry.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Telemetry\\PlayerTelemetry.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Telemetry\\PlayerTelemetry.cs",
               "ToolTip": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Telemetry\\PlayerTelemetry.cs",
               "RelativeToolTip": "LIBERTAS AVT CAEDES\\Telemetry\\PlayerTelemetry.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAACYAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T12:07:07.889Z",
               "EditorCaption": "",
@@ -107,7 +107,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "PickupItem.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Items\\PickupItem.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Items\\PickupItem.cs",
@@ -116,12 +116,11 @@
               "ViewState": "AgIAABoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T12:04:25.007Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "MinimapRenderer.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\UI\\MinimapRenderer.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\UI\\MinimapRenderer.cs",
@@ -134,7 +133,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "Hostage.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Entities\\Hostage.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Entities\\Hostage.cs",
@@ -147,7 +146,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Player.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Entities\\Player.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Entities\\Player.cs",
@@ -156,12 +155,11 @@
               "ViewState": "AgIAABwAAAAAAAAAAAAYwC8AAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-02T09:45:38.779Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "LabyrinthLevel.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\World\\LabyrinthLevel.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\World\\LabyrinthLevel.cs",
@@ -174,7 +172,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "Acolyte.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Entities\\Acolyte.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Entities\\Acolyte.cs",
@@ -187,33 +185,35 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 3,
               "Title": "MenuRenderer.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\UI\\MenuRenderer.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\UI\\MenuRenderer.cs",
               "ToolTip": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\UI\\MenuRenderer.cs",
               "RelativeToolTip": "LIBERTAS AVT CAEDES\\UI\\MenuRenderer.cs",
-              "ViewState": "AgIAAHIAAAAAAAAAAAAgwJAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T17:02:10.308Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Program.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Program.cs",
               "ToolTip": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Program.cs",
               "RelativeToolTip": "LIBERTAS AVT CAEDES\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-29T16:37:46.756Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "GameSettings.cs",
               "DocumentMoniker": "X:\\uni\\J\u00C1SzN\\LIBERTAS AVT CAEDES\\LIBERTAS AVT CAEDES\\Core\\GameSettings.cs",
               "RelativeDocumentMoniker": "LIBERTAS AVT CAEDES\\Core\\GameSettings.cs",
