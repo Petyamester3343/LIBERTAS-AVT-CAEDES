@@ -12,6 +12,7 @@
         public static uint PlayerDied { get; set; }
         public static double DistanceTraversed { get; set; } // total distance of path traversed (measured in each 30s)
         public static uint AcquiredPickups { get; set; }
+        public static uint AcquiredGold { get; set; }
         public static double TotalDiscoveryRate { get; set; }
         public static ushort LevelsCompleted { get; set; }
 
@@ -45,8 +46,8 @@
             else
             {
                 using var writer = new StreamWriter($"telemetry_{SessionGuid}.csv", append: false);
-                writer.WriteLine("HostagesTransported;EnemiesKilled;PlayerBusts;PlayerDeaths;TraversedDistance;AcquiredPickups;TotalDiscoveryRate;SelfAggroRating;SelfStealthRating;SelfDiscoveryRating;RealAggroRating;RealStealthRating;RealDiscoveryRating");
-                writer.WriteLine($"{HostagesTransported};{EnemiesKilled};{PlayerBusted};{PlayerDied};{DistanceTraversed};{AcquiredPickups};{TotalDiscoveryRate:F2}%;{SelfSurveyAggro};{SelfSurveyStealth};{SelfSurveyDiscovery};{RealSurveyAggro:F3};{RealSurveyStealth:F3};{RealSurveyDiscovery:F3}");
+                writer.WriteLine("HostagesTransported;EnemiesKilled;PlayerBusts;PlayerDeaths;TraversedDistance;AcquiredPickups;AcquiredGold;TotalDiscoveryRate;SelfAggroRating;SelfStealthRating;SelfDiscoveryRating;RealAggroRating;RealStealthRating;RealDiscoveryRating");
+                writer.WriteLine($"{HostagesTransported};{EnemiesKilled};{PlayerBusted};{PlayerDied};{DistanceTraversed};{AcquiredPickups};{AcquiredGold};{TotalDiscoveryRate:F2}%;{SelfSurveyAggro};{SelfSurveyStealth};{SelfSurveyDiscovery};{RealSurveyAggro:F3};{RealSurveyStealth:F3};{RealSurveyDiscovery:F3}");
                 writer.Flush();
                 writer.Dispose();
             }

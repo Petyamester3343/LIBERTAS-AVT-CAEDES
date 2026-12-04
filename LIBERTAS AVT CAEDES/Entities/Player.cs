@@ -161,6 +161,10 @@ namespace LIBERTAS_AVT_CAEDES.Entities
                     ShieldHP += 40f;
                     TotalPickupsAcquired++;
                     break;
+                case PickupKind.GoldOctahedron:
+                    PlayerTelemetry.AcquiredGold++;
+                    TotalPickupsAcquired++;
+                    break;
             }
         }
 

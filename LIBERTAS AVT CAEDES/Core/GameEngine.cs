@@ -1053,9 +1053,9 @@ namespace LIBERTAS_AVT_CAEDES.Core
             string mods = $"[F] Light:{(_player.FlashlightOn ? "ON" : "OFF")} | " +
                           $"Supp:{(_player.HasSuppressor ? "YES" : "NO")} | " +
                           $"Boots:{(_player.HasSilentBoots ? "YES" : "NO")} | " +
-                          $"Incend:{(_player.HasIncendiaryMod ? "YES" : "NO")} | " +
+                          $"Fire:{(_player.HasIncendiaryMod ? "YES" : "NO")} | " +
                           $"Bless:{(_player.HasBlessedMod ? "YES" : "NO")} | " +
-                          $"Talismans(C/H/S/I/Sh): {_player.TalismanCrit}/{_player.TalismanHP}/{_player.TalismanStamina}/{_player.TalismanIntangible}/{_player.TalismanHexShield}";
+                          $"Talismans(CRIT/HP/ST/ITG/SH): {_player.TalismanCrit}/{_player.TalismanHP}/{_player.TalismanStamina}/{_player.TalismanIntangible}/{_player.TalismanHexShield}"; // CRIT_DMG/HP/STAMINA/INTANGIBILITY/SHIELD
             Raylib.DrawText(mods, 28, 670, 15, Color.RayWhite);
 
             // Chimera Ritual Countdown Alert Banner
